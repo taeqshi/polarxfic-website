@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make an Enquiry | Inkblush Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><style>
+:root{--blue:#5c74a6;--yellow:#f2d63a;--ink:#252b39;--muted:#687084;--paper:#fbfaf6;--line:#e7e5dc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 'DM Sans',sans-serif}a{color:var(--blue)}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:var(--paper)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{font:500 1.6rem 'Playfair Display',serif;text-decoration:none;color:var(--ink)}.brand span{color:var(--blue)}.brand small{display:block;font:600 .57rem 'DM Sans';letter-spacing:.2em;color:var(--muted)}.nav a:last-child{font-size:.9rem}.panel{max-width:680px;margin:65px auto 85px;background:#fff;padding:clamp(25px,5vw,54px);border:1px solid var(--line);box-shadow:0 18px 50px rgba(40,52,78,.08)}.eyebrow{text-align:center;letter-spacing:.22em;color:var(--blue);font-size:.72rem;font-weight:700}.panel h1{text-align:center;font:500 clamp(2rem,5vw,3.1rem) 'Playfair Display';margin:10px 0}.intro{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:480px}label{display:block;font-weight:600;font-size:.86rem;margin:17px 0 7px}input,textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid #d9deea;background:#fdfdfd;border-radius:0;color:var(--ink)}input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}textarea{min-height:145px;resize:vertical}.btn{width:100%;margin-top:23px;padding:14px;background:var(--blue);border:0;color:white;font:600 .95rem 'DM Sans';cursor:pointer}.btn:hover{background:#465e90}.status{margin-top:16px;padding:13px;background:#f4f6fb;color:var(--ink);display:none}.status.error{display:block;background:#fff0ef;color:#963b35}.status.ok{display:block;background:#eef3e9;color:#304c34}.back{text-align:center;margin-top:22px;font-size:.87rem}
+
+/* ===== "Enquiry sent" confirmation ===== */
+.sent{display:none;text-align:center;padding:8px 0 4px;outline:none}
+.panel.done .eyebrow,.panel.done h1,.panel.done .intro,.panel.done form{display:none}
+.panel.done .sent{display:block;animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.tickwrap{position:relative;width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center}
+.tick{width:84px;height:84px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tick-c{stroke:var(--yellow);stroke-width:3;fill:rgba(242,214,58,.2);stroke-dasharray:151;stroke-dashoffset:151;animation:dash .7s .15s ease forwards}
+.tick-p{stroke:var(--blue);stroke-width:4;stroke-dasharray:40;stroke-dashoffset:40;animation:dash .45s .8s ease forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.burst i{position:absolute;left:50%;top:50%;font-style:normal;color:var(--yellow);font-size:14px;opacity:0;text-shadow:0 0 1px rgba(110,90,0,.6);animation:burst 1s .85s ease-out forwards}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-26px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-66px) scale(1)}}
+.sent h2{font:500 clamp(1.8rem,5vw,2.4rem) 'Playfair Display',serif;margin:0 0 10px;line-height:1.15}
+.sent h2 span{color:var(--blue)}
+.sent p{color:var(--muted);margin:0 auto 8px;max-width:460px}
+.sent p b{color:var(--ink);font-weight:600;word-break:break-word}
+.sent-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 14px}
+.sent-actions a,.sent-actions button{min-height:46px;padding:12px 24px;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sent-actions a{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.sent-actions a:hover{background:#465e90}
+.sent-actions button{background:transparent;border:1px solid var(--blue);color:var(--blue)}
+.sent-actions button:hover{background:#edf0f7}
+.sent .note{font-size:.8rem}
+@media(prefers-reduced-motion:reduce){.tick-c,.tick-p{animation:none;stroke-dashoffset:0}.burst i{display:none}.panel.done .sent{animation:none}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Inkblush Studio <span>✦</span><small>PORTFOLIO · PRICING · ENQUIRY</small></a><a href="index.html">← Back to home</a></div></header><main class="wrap"><section class="panel"><div class="eyebrow">LET’S CONNECT</div><h1>Tell me about your project</h1><p class="intro">Share a few details and I’ll get back to you by email.</p><form id="enquiryForm"><label for="service">Package / service</label><input id="service" name="service" placeholder="What are you enquiring about?" required><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required><label for="message">Project Details</label><textarea id="message" name="message" placeholder="Tell me a little about what you need…" required></textarea><button class="btn" id="sendBtn" type="submit">Send my request</button><div class="status" id="status" role="status" aria-live="polite"></div></form>
+<div class="sent" id="sentView" tabindex="-1" role="status" aria-live="polite">
+<div class="tickwrap"><svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle class="tick-c" cx="26" cy="26" r="24"/><path class="tick-p" d="M15 27l8 8 14-16"/></svg><div class="burst" aria-hidden="true"><i style="--a:0deg">✦</i><i style="--a:45deg">✦</i><i style="--a:90deg">✦</i><i style="--a:135deg">✦</i><i style="--a:180deg">✦</i><i style="--a:225deg">✦</i><i style="--a:270deg">✦</i><i style="--a:315deg">✦</i></div></div>
+<h2>Request Received<span>❋</span></h2>
+<p>Thank you, <b id="sentName"></b>! Your enquiry about <b id="sentService"></b> is on its way to me.</p>
+<div class="sent-actions">
+    <a href="index.html">Back to home</a>
+    <button type="button" id="againBtn">Book another Package</button>
+    </div>
+</div>
+<div class="back"><a href="index.html#pricing">Back to services & pricing</a></div></section></main>
+<script>
+const CFG={script:'https://script.google.com/macros/s/AKfycbyNMWxkhRgzQPLAyDj1Auxw54WuRdFmgJIHzpWYKvKjgUyRAXvh054MVaKEdFzjpDpJxA/exec',ownerEmail:'rsoumili47@gmail.com'};const params=new URLSearchParams(location.search);document.getElementById('service').value=params.get('service')||'';const form=document.getElementById('enquiryForm'),status=document.getElementById('status'),btn=document.getElementById('sendBtn');
+const panel=document.querySelector('.panel'),sentView=document.getElementById('sentView');
+/*function showSent(d){document.getElementById('sentName').textContent=d.name;document.getElementById('sentService').textContent=d.service;document.getElementById('sentEmail').textContent=d.email;document.getElementById('sentOwner').textContent=CFG.ownerEmail;panel.classList.add('done');sentView.scrollIntoView({behavior:'smooth',block:'center'});sentView.focus({preventScroll:true})}*/
+
+function showSent(d){
+    document.getElementById('sentName').textContent = d.name;
+    document.getElementById('sentService').textContent = d.service;
+
+    panel.classList.add('done');
+
+    sentView.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+    sentView.focus({preventScroll:true});
+}
+
+document.getElementById('againBtn').addEventListener('click',()=>{panel.classList.remove('done');status.className='status';status.style.display='none';document.getElementById('name').focus()});
+form.addEventListener('submit',async e=>{e.preventDefault();status.className='status';status.style.display='none';if(!form.reportValidity())return;const data={type:'enquiry',service:form.service.value.trim(),name:form.name.value.trim(),email:form.email.value.trim(),message:form.message.value.trim()};if(!CFG.script){status.className='status error';status.textContent='The enquiry form is not connected yet. Please email '+CFG.ownerEmail+'.';return}btn.disabled=true;btn.textContent='Sending…';try{await fetch(CFG.script,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});form.reset();document.getElementById('service').value=data.service;showSent(data)}catch(err){status.className='status error';status.textContent='Something went wrong. Please try again or email '+CFG.ownerEmail+'.'}finally{btn.disabled=false;btn.textContent='Send enquiry'}});
+</script></body></html>
+
